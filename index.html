@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blood Donation Finder</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+  <h1>🩸 Blood Donation Finder</h1>
+
+  <div id="form-section">
+    <h2>Register as a Donor</h2>
+    <form id="donorForm">
+      <input type="text" id="name" name="name" placeholder="Full Name" required>
+      <input type="text" id="blood" name="blood" placeholder="Blood Group (e.g., O+)" required>
+      <button type="submit" id="registerBtn">Register Location</button>
+    </form>
+  </div>
+
+  <div id="map"></div>
+
+  <h2>Nearby Donors</h2>
+  <ul id="donor-list"></ul>
+
+  <script>
+    // --- Form submission to store data and redirect ---
+    const form = document.getElementById("donorForm");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); // Prevent default form submit
+
+      const name = document.getElementById("name").value;
+      const blood = document.getElementById("blood").value;
+
+      localStorage.setItem("name", name);
+      localStorage.setItem("blood", blood);
+
+      // Redirect to verification page
+      window.location.href = "submit_donor.html";
+    });
+
+    // --- Initialize Leaflet map ---
+    const map = L.map('map').setView([28.6139, 77.2090], 13); // Default: New Delhi
+
+    // OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Try to get user's location
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(position) {
+        const userLat = position.coords.latitude;
+        const userLon = position.coords.longitude;
+
+        map.setView([userLat, userLon], 13);
+
+        L.marker([userLat, userLon]).addTo(map)
+          .bindPopup('You are here')
+          .openPopup();
+      }, function() {
+        console.warn("Geolocation permission denied. Showing default location.");
+      });
+    } else {
+      console.warn("Geolocation not supported by this browser.");
+    }
+  </script>
+
+  <style>
+    /* Map container */
+    #map {
+      height: 400px;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    /* Simple form styling */
+    #form-section input, #form-section button {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      width: 80%;
+      font-size: 1em;
+    }
+
+    #form-section button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #form-section button:hover {
+      background-color: #218838;
+    }
+  </style>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donor Verification</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .verification-container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 350px;
+    }
+    h2 {
+      color: #28a745;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 1.1em;
+      margin: 10px 0;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin-top: 20px;
+      background-color: #28a745;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .btn:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="verification-container">
+    <h2>Verify Your Details</h2>
+    <p><strong>Name:</strong> <span id="displayName"></span></p>
+    <p><strong>Blood Group:</strong> <span id="displayBlood"></span></p>
+
+    <a href="dashboard.html" class="btn">Confirm</a>
+    <a href="index.html" class="btn" style="background-color:#dc3545;">Edit</a>
+  </div>
+
+  <script>
+  if(localStorage.getItem("name")) {
+    document.getElementById("displayName").textContent = localStorage.getItem("name");
+    document.getElementById("displayBlood").textContent = localStorage.getItem("blood");
+  }
+</script>
+</body>
+</html>

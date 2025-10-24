@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donor Dashboard</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef6f3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .dashboard-container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 400px;
+    }
+
+    h2 {
+      color: #28a745;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.1em;
+      margin: 8px 0;
+    }
+
+    #map {
+      height: 250px;
+      width: 100%;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin-top: 20px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <h2>🎉 Registration Successful!</h2>
+    <p>Thank you, <strong><span id="donorName"></span></strong>!</p>
+    <p>Your blood group: <strong><span id="donorBlood"></span></strong></p>
+    <p>Your location has been successfully registered.</p>
+
+    <div id="map"></div>
+
+    <a href="index.html" class="btn">Register Another Donor</a>
+  </div>
+
+  <script>
+    // Retrieve stored details
+    const name = localStorage.getItem("name");
+    const blood = localStorage.getItem("blood");
+    const lat = parseFloat(localStorage.getItem("lat"));
+    const lon = parseFloat(localStorage.getItem("lon"));
+
+    document.getElementById("donorName").textContent = name || "Unknown";
+    document.getElementById("donorBlood").textContent = blood || "Not provided";
+
+    // Initialize map centered on donor's location
+    const map = L.map('map').setView([lat || 20.5937, lon || 78.9629], 13);
+
+    // Add map tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Add marker for donor location
+    if (lat && lon) {
+      L.marker([lat, lon]).addTo(map)
+        .bindPopup(`${name} (${blood}) - Registered Location`)
+        .openPopup();
+    }
+  </script>
+</body>
+</html>
